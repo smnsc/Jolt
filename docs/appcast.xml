@@ -6,6 +6,31 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Jolt</title>
         <item>
+            <title>0.1.6</title>
+            <pubDate>Wed, 09 Dec 2026 13:47:52 +0000</pubDate>
+            <link>https://smnsc.github.io/Jolt/</link>
+            <sparkle:version>133</sparkle:version>
+            <sparkle:shortVersionString>0.1.6</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[# Jolt 0.1.6
+
+Jolt build 133.
+
+## Changes
+
+- Copy the selected issue with Command-C as an HTML-formatted link (default), issue key and title, or plain URL.
+- Choose the Command-C copy format in Settings → Copying.
+- Add Copy URL to the actions menu and show Command-C beside the configured action.
+
+Requires macOS 14 or later. Universal build for Apple Silicon and Intel.
+
+Jolt is not Apple-notarized. If macOS blocks the app, attempt to open it, then use
+System Settings → Privacy & Security → Open Anyway. Move Jolt to Applications
+before running it or using the updater. You may need to reconnect Jira after updating.
+]]></description>
+            <enclosure url="https://github.com/smnsc/Jolt/releases/download/v0.1.6/Jolt-0.1.6.zip" length="4644945" type="application/octet-stream" sparkle:edSignature="HWUnarPT6XZjnESIDPIPMqpXVA2V63maEYPb1HhJ1UAlEZZD35Ej+GVW01vYN/vUm1MFBbuR5aA0/GHRBhTABA=="/>
+        </item>
+        <item>
             <title>0.1.5</title>
             <pubDate>Thu, 22 Oct 2026 14:37:20 +0000</pubDate>
             <link>https://smnsc.github.io/Jolt/</link>
@@ -48,30 +73,9 @@ before running it or using the updater. You may need to reconnect Jira after upd
 ]]></description>
             <enclosure url="https://github.com/smnsc/Jolt/releases/download/v0.1.4/Jolt-0.1.4.zip" length="4636868" type="application/octet-stream" sparkle:edSignature="/WbmBWwLIgYQh0xlZYEoTR48n2NVzFeVTmrjkfPRdpWAQTXTI+qGkof1Uo+ha9hYNWvbMCYT3Bw3Wr4QKGz0CQ=="/>
         </item>
-        <item>
-            <title>0.1.3</title>
-            <pubDate>Fri, 09 Oct 2026 14:26:19 +0000</pubDate>
-            <link>https://smnsc.github.io/Jolt/</link>
-            <sparkle:version>119</sparkle:version>
-            <sparkle:shortVersionString>0.1.3</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[# Jolt 0.1.3
-
-- Settings now displays the version as **Version 0.1.3 (build 119)**.
-- App version and build numbers are tracked with the source, so clearing build files no longer resets numbering. Release builds verify that their version matches the committed source.
-- Developer build and versioning instructions are grouped in the README’s developer section.
-
-Requires macOS 14 or later. Universal build for Apple Silicon and Intel.
-
-Jolt is not Apple-notarized. If macOS blocks the app, attempt to open it, then use
-System Settings → Privacy & Security → Open Anyway. Move Jolt to Applications
-before running it or using the updater. You may need to reconnect Jira after updating.
-]]></description>
-            <enclosure url="https://github.com/smnsc/Jolt/releases/download/v0.1.3/Jolt-0.1.3.zip" length="4637094" type="application/octet-stream" sparkle:edSignature="5Vm2ieDkYT0dzr8v2ctfZK9w2e07aIU4SLbTLIKBGMGGe9IoszNIQnY5tJ6x/mF6r/6ubitDdP6mCTAw0aAHAw=="/>
-        </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: vBLm5pEwfFyI6i4p9Asas/VzDMyNkg5tfHdZyMGI3/jAOFu8WsLGptBvulR7bZQu8bnOqMQGyWezNFHL94QMCQ==
-length: 4334
+edSignature: IvX/gr6iTVuHa11piH+6xJu6Sv6SgYOQk0C26CYD9TNaN9uDiiClR+rFKqij5eVgL9oQbr6WvQOgEPnZ+CGoBw==
+length: 4271
 -->
