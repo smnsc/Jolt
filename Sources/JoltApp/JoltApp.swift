@@ -116,10 +116,25 @@ struct WindowAccessor: NSViewRepresentable {
 // remains active. This style must be set at construction, not toggled on a SwiftUI window.
 @MainActor
 final class SearchPanel: NSPanel {
+  private let model: AppModel
+
+  override func performKeyEquivalent(with event: NSEvent) -> Bool {
+    if isKeyWindow,
+      event.modifierFlags.intersection([.command, .option, .control, .shift]) == .command,
+      event.charactersIgnoringModifiers?.lowercased() == "c",
+      model.selectedIssue != nil, !model.isSeeMoreResultsSelected
+    {
+      model.performIssueAction(model.preferences.issueCopyAction)
+      return true
+    }
+    return super.performKeyEquivalent(with: event)
+  }
+
   override var canBecomeKey: Bool { true }
   override var canBecomeMain: Bool { false }
 
   init(model: AppModel, preferences: AppPreferences) {
+    self.model = model
     super.init(
       contentRect: NSRect(origin: .zero, size: SearchWindowMetrics.defaultSize),
       styleMask: [.titled, .resizable, .fullSizeContentView, .nonactivatingPanel],

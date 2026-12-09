@@ -153,6 +153,7 @@ final class AppPreferences: ObservableObject {
     static let selectedSite = "selectedSite"
     static let scopeBarLayout = "scopeBarLayout"
     static let searchResultLimit = "searchResultLimit"
+    static let issueCopyAction = "issueCopyAction"
     static let searchResetDelay = "searchResetDelay"
   }
 
@@ -170,6 +171,9 @@ final class AppPreferences: ObservableObject {
   }
   @Published var searchResultLimit: SearchResultLimit {
     didSet { defaults.set(searchResultLimit.rawValue, forKey: Key.searchResultLimit) }
+  }
+  @Published var issueCopyAction: IssueAction {
+    didSet { defaults.set(issueCopyAction.rawValue, forKey: Key.issueCopyAction) }
   }
   @Published var searchResetDelay: SearchResetDelay {
     didSet { defaults.set(searchResetDelay.rawValue, forKey: Key.searchResetDelay) }
@@ -210,6 +214,8 @@ final class AppPreferences: ObservableObject {
     self.searchResetDelay =
       SearchResetDelay(rawValue: defaults.object(forKey: Key.searchResetDelay) as? Int ?? 5)
       ?? .fiveSeconds
+    let savedCopyAction = IssueAction(rawValue: defaults.object(forKey: Key.issueCopyAction) as? Int ?? -1)
+    self.issueCopyAction = savedCopyAction.flatMap { IssueAction.copyActions.contains($0) ? $0 : nil } ?? .copyHTMLLink
     self.showDockIcon = defaults.object(forKey: Key.showDockIcon) as? Bool ?? true
     self.launchAtLogin = defaults.object(forKey: Key.launchAtLogin) as? Bool ?? false
     if let data = defaults.data(forKey: Key.shortcut),

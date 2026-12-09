@@ -515,20 +515,22 @@ final class AppModel: ObservableObject {
     switch action {
     case .openInBrowser:
       openSelectedIssue()
-    case .copyKeyAndTitle:
-      copySelectedIssue(includeHTMLLink: false)
-    case .copyHTMLLink:
-      copySelectedIssue(includeHTMLLink: true)
+    case .copyKeyAndTitle, .copyHTMLLink, .copyURL:
+      copySelectedIssue(action: action)
     }
   }
 
-  private func copySelectedIssue(includeHTMLLink: Bool) {
+  private func copySelectedIssue(action: IssueAction) {
     guard let issue = selectedIssue else { return }
+    let url = issueURL(for: issue)
+    guard action != .copyURL || url != nil else { return }
     let formatter = IssueReferenceFormatter()
     let pasteboard = NSPasteboard.general
     pasteboard.clearContents()
 
-    if includeHTMLLink, let url = issueURL(for: issue) {
+    if action == .copyURL, let url {
+      pasteboard.setString(url.absoluteString, forType: .string)
+    } else if action == .copyHTMLLink, let url {
       let item = NSPasteboardItem()
       item.setString(formatter.htmlLink(for: issue, url: url), forType: .html)
       item.setString(formatter.plainText(for: issue), forType: .string)

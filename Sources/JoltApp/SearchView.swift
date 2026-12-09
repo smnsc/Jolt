@@ -580,6 +580,7 @@ private struct KeyboardShortcutBadge: View {
 }
 
 private struct IssueActionsMenu: View {
+  @EnvironmentObject private var preferences: AppPreferences
   @EnvironmentObject private var model: AppModel
 
   var body: some View {
@@ -599,7 +600,7 @@ private struct IssueActionsMenu: View {
       }
     }
     .padding(7)
-    .frame(width: 320)
+    .frame(width: 380)
     .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     .overlay {
       RoundedRectangle(cornerRadius: 14, style: .continuous)
@@ -622,6 +623,9 @@ private struct IssueActionsMenu: View {
         Text(action.title)
           .font(.system(size: 15, weight: .medium))
         Spacer()
+        if action == preferences.issueCopyAction {
+          KeyboardShortcutBadge(label: "⌘C")
+        }
         if isSelected {
           KeyboardShortcutBadge(label: "↩")
         }
@@ -799,6 +803,7 @@ private struct LiquidGlassBackground: View {
 }
 
 private struct IssueRow: View {
+  @EnvironmentObject private var preferences: AppPreferences
   @EnvironmentObject private var images: ImageRepository
   let issue: JiraIssue
   let isSelected: Bool
@@ -845,6 +850,9 @@ private struct IssueRow: View {
         } label: {
           Label(action.title, systemImage: action.systemImage)
         }
+        .keyboardShortcut(
+          action == preferences.issueCopyAction ? KeyboardShortcut("c", modifiers: .command) : nil
+        )
       }
     }
     .accessibilityAddTraits(isSelected ? .isSelected : [])

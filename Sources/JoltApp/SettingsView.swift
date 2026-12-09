@@ -71,6 +71,20 @@ struct SettingsView: View {
           }
         }
 
+        settingsSection("Copying") {
+          SettingsRow(
+            title: "Command-C copies",
+            detail: "Copy the selected issue in your preferred format."
+          ) {
+            SettingsMenuPicker(
+              title: "Command-C copies",
+              selection: $preferences.issueCopyAction,
+              options: IssueAction.copyActions,
+              optionTitle: { $0.title }
+            )
+          }
+        }
+
         settingsSection("Keyboard shortcut") {
           VStack(spacing: 0) {
             SettingsRow(

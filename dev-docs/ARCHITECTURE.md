@@ -73,7 +73,7 @@ Logging out removes the Keychain value, clears in-memory state, and deletes cach
 
 - Keychain: Jira site, email, and API token under account key `atlassian.api.credentials`.
 - `UserDefaults`: appearance, background style, scope-bar layout, Dock visibility,
-  launch-at-login choice, shortcut, search reset delay, and selected site.
+  launch-at-login choice, shortcut, issue copy format, search reset delay, and selected site.
 - Caches directory: `Jolt/metadata.json` plus hashed issue-type images.
 - Memory: current results, a 60-second cache of the 20 most recent searches, issue descriptions,
   autocomplete state, metadata, and decoded images.
@@ -117,3 +117,5 @@ with the previous identifier are not automatically migrated across sandbox domai
 Ad-hoc code identities change between builds; reconnecting Jira may be necessary
 after updates. Do not replace hash-bound Keychain requirements with identifier-only
 trust. See RELEASING.md for the release and migration checks.
+
+The search panel handles Command-C for the selected issue in both results and preview, using the saved copy format (HTML link by default). The actions menu includes key/title, HTML link, and plain URL copying, and marks the configured action with ⌘C. Settings retains standard text-copy behavior.
